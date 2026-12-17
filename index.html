@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-viewer-font="anthropic" style="color-scheme: dark;"><head>
+<meta charset="utf-8">
+<title>The Ramanujan Cipher – Leaderboard</title>
+<meta name="description" content="Live leaderboard for The Ramanujan Cipher, a 12-day event by the Infinity Club, IISER Mohali.">
+<meta property="og:title" content="The Ramanujan Cipher – Leaderboard">
+<meta property="og:description" content="Search your name to see your rank. IISER Mohali • Infinity Club.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%23060d18%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2770%27 text-anchor=%27middle%27 fill=%27%23f0c987%27%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&amp;family=Barlow+Condensed:wght@600;700&amp;family=DM+Sans:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>
+:root{--bg:#060d18;--card:#0d1b2a;--ink:#f6f1e7;--mute:#8f9bab;--line:#1f3047;--gold:#f0c987;--hl:#1a2a3d;--inp:#0a1522;
+--disp:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--cond:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f3ea;--card:#fff;--ink:#14202e;--mute:#667282;--line:#e1dacb;--gold:#a8741a;--hl:#fff1cf;--inp:#f7f3ea;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f7f3ea;--card:#fff;--ink:#14202e;--mute:#667282;--line:#e1dacb;--gold:#a8741a;--hl:#fff1cf;--inp:#f7f3ea;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+main{max-width:780px;margin:0 auto;padding:24px 18px 48px}
+.hero{position:relative;overflow:hidden;padding:4px 0 18px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid var(--gold);border-radius:50%;opacity:.3;pointer-events:none}
+.hero:before{width:420px;height:200px;right:-120px;top:-30px;transform:rotate(-24deg)}
+.hero:after{width:300px;height:150px;right:-60px;top:10px;transform:rotate(-8deg);opacity:.2}
+.hero>*{position:relative}
+.rule{width:44px;height:3px;background:var(--gold);margin-bottom:18px}
+.eyebrow,.kick{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h1{margin:10px 0 12px;font:700 clamp(2.2rem,9vw,3.8rem)/.95 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+h1 span{display:block;font-size:1.25em}
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px;font-size:.9rem;color:var(--mute)}
+.status b{color:var(--ink)}
+.segs{display:flex;gap:4px;margin-bottom:20px}
+.segs div{flex:1;height:5px;background:var(--line);border-radius:4px;overflow:hidden}
+.segs i{display:block;height:100%}
+input,select,button,textarea{font:inherit;color:var(--ink)}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--tc);border-radius:8px;padding:8px 14px;cursor:pointer;font:600 .95rem var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.tab.on{background:var(--tc);color:#07111d;border-color:var(--tc)}
+.info,.row,.final{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--tc,var(--gold))}
+.info{padding:14px 16px;margin-bottom:12px}
+.info .meta{font-size:.78rem;font-weight:600;letter-spacing:.1em;color:var(--tc)}
+h2{margin:4px 0 2px;font:700 1.9rem/1.05 var(--cond);text-transform:uppercase}
+.info i{color:var(--mute)}
+.row{margin-bottom:8px}
+.row.me{background:var(--hl);border-color:var(--oc)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;width:100%;border:0;background:none;text-align:left}
+.rk{min-width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 1.1rem var(--cond);background:var(--line)}
+.r1{background:#e8b923;color:#1a1300}.r2{background:#aab3bd;color:#14202e}.r3{background:#c47a45;color:#fff}
+.nm{flex:1;min-width:0}
+.nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--oc);border-radius:4px}
+.pt{font:700 1.5rem var(--cond);font-variant-numeric:tabular-nums;text-align:right;line-height:1}
+.pt small{display:block;font:400 .68rem var(--body);color:var(--mute);margin-top:2px}
+.orbs{padding:0 14px 14px;display:grid;gap:8px}
+.og{display:grid;grid-template-columns:70px repeat(3,1fr);gap:6px;align-items:stretch}
+.og em{font:600 .8rem var(--cond);letter-spacing:.08em;text-transform:uppercase;align-self:center}
+.og div{background:var(--bg);border-radius:6px;text-align:center;padding:5px 0;font-variant-numeric:tabular-nums}
+.og small{display:block;color:var(--mute);font-size:.65rem}
+.og b{display:block;color:var(--gold);font-size:.65rem;font-weight:400}
+.note{color:var(--mute);font-size:.82rem;margin:10px 2px}
+.empty{text-align:center;color:var(--mute);padding:36px 0}
+.final{margin-top:26px;padding:16px 18px}
+.final h3{margin:4px 0;font:600 1.7rem/1.1 var(--disp)}
+.final p{margin:0;color:var(--mute)}
+button.b{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer}
+button.p{background:var(--gold);border-color:var(--gold);color:#07111d;font-weight:600}
+#editor{margin-bottom:20px;border:1px dashed var(--gold);border-radius:10px;padding:14px;background:var(--card)}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:.8rem}
+td,th{padding:3px}
+th{color:var(--mute);font-weight:500;border-bottom:3px solid var(--tc);line-height:1.1}
+td input{width:54px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--inp)}
+td input.n{width:150px}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.bar2 textarea{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--inp);width:220px;height:64px}
+#msg{font-size:.85rem;color:var(--mute);margin-top:8px}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<main>
+<section class="hero">
+ <div class="rule"></div>
+ <div class="eyebrow">IISER Mohali • Presented by Infinity Club</div>
+ <h1>The Ramanujan <span>Cipher</span></h1>
+ <div class="kick">12 Days • 3 Clubs • An endless race to ∞ &nbsp;|&nbsp; Leaderboard</div>
+</section>
+<div class="status"><span id="st"></span><button class="b" id="editBtn" hidden="">Edit scores</button></div>
+<div class="segs" id="segs"></div>
+<div id="editor" hidden=""></div>
+<input class="search" id="q" type="search" placeholder="Search your name to find your rank…" autocomplete="off">
+<div id="app" style="--oc: #5fd3c7;"></div>
+
+</main>
+<script type="application/json" id="data">{"players":[{"n":"Anjishnu","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"SomeshTiwari","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Cipherodhya","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Event.Horizn","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Sadist","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"rima","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"aadii","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Kryptos","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Physarum","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"noctis","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Wayne Bruce","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Prxch!","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"roshan","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"dumbdumb","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"BelloHoy","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"idk","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Scivi","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"shuttermate","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"k.k chowdhary","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Psy121144","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"H@rsh","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Pratham","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Prozpekt","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Watermelon","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Mafia","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"S007","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Paranoid Android","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Ishmeet Singh","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"shubhi.a","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Farhaz","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Nova","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Kanishk_76","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"shubhi.a","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Cipherodhya","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Meher","s":[0,0,0,0,0,0,0,0,0,0,0,0],"v":[0,0,0,0,0,0,0,0,0,0,0,0]}]}</script>
+<script>
+const DAYS=12;
+const ORB=[
+{n:1,t:'The Living Equation',g:'Ignite the Chaos.',h:'Infinity × Ambiente',d:'17–19 Dec',c:'#9bd8a4'},
+{n:2,t:'The Infinite Maze',g:'Outlast the Noise.',h:'Infinity Club',d:'20–22 Dec',c:'#a9b8f5'},
+{n:3,t:'The Golden Shutter',g:'Break the Pattern.',h:'Infinity × Lumière',d:'23–25 Dec',c:'#f2cb8a'},
+{n:4,t:'The Final Theorem',g:'Crack the Code.',h:'Infinity Club',d:'26–28 Dec',c:'#eba6c6'}];
+let data=JSON.parse(document.getElementById('data').textContent);
+let work=null,open=new Set(),tab=0;
+const $=id=>document.getElementById(id);
+function h(t,p,...k){const e=document.createElement(t);for(const a in(p||{})){if(a==='class')e.className=p[a];else if(a.startsWith('on'))e.addEventListener(a.slice(2),p[a]);else e[a]=p[a]}k.flat().forEach(c=>e.append(c));return e}
+const dt=i=>(17+i)+' Dec';
+const today=()=>{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((a-new Date(2026,11,17))/864e5)+1};
+const sc=(p,lo,hi,k)=>{let s=0;k=k||'s';for(let i=lo;i<hi;i++)s+=+(p[k]||[])[i]||0;return Math.round(s*100)/100};
+function ranked(lo,hi){
+ const l=data.players.map(p=>({p,t:sc(p,lo,hi,'v'),v:sc(p,lo,hi)})).sort((a,b)=>{const ha=a.v>0?a.v:Infinity,hb=b.v>0?b.v:Infinity;return b.t-a.t||(ha===hb?0:ha<hb?-1:1)||a.p.n.localeCompare(b.p.n)});
+ l.forEach((x,i)=>x.r=i&&x.t===l[i-1].t&&x.v===l[i-1].v?l[i-1].r:i+1);return l}
+function status(){
+ const d=today();
+ $('st').textContent=d<1?'':d<=12?'Day '+d+' of 12 · Orbit '+Math.ceil(d/3):'Event complete';
+ const sg=$('segs');sg.textContent='';
+ ORB.forEach((o,i)=>sg.append(h('div',{},h('i',{style:'width:'+Math.max(0,Math.min(1,(d-i*3)/3))*100+'%;background:'+o.c}))))}
+function render(){
+ const app=$('app');app.textContent='';
+ const o=tab?ORB[tab-1]:null,lo=tab?(tab-1)*3:0,hi=tab?tab*3:DAYS;
+ app.style.setProperty('--oc',o?o.c:'#5fd3c7');
+ const tabs=h('div',{class:'tabs'});
+ ['Overall',...ORB.map(x=>'Orbit '+x.n)].forEach((l,i)=>tabs.append(h('button',{class:'tab'+(i===tab?' on':''),style:'--tc:'+(i?ORB[i-1].c:'#5fd3c7'),onclick:()=>{tab=i;render()}},l)));
+ app.append(tabs);
+ app.append(o?h('div',{class:'info',style:'--tc:'+o.c},h('div',{class:'meta'},(o.d+' | '+o.h).toUpperCase()),h('h2',{},'Orbit '+o.n+': '+o.t),h('i',{},o.g))
+  :h('div',{class:'info',style:'--tc:#5fd3c7'},h('div',{class:'meta'},'ALL 4 ORBITS | 17–28 DEC'),h('h2',{},'Overall standings'),h('i',{},'Total stars across the whole race.')));
+ const q=$('q').value.trim().toLowerCase(),l=ranked(lo,hi),max=Math.max(1,...l.map(x=>x.t));
+ const f=l.filter(x=>!q||x.p.n.toLowerCase().includes(q));
+ if(!f.length){app.append(h('div',{class:'empty'},l.length?'No one found with that name.':'Scores will appear here once the race begins.'));return}
+ const d=today();
+ f.forEach(x=>{
+  const orbs=h('div',{class:'orbs',hidden:!(open.has(x.p.n)||(q&&f.length===1))});
+  (o?[o]:ORB).forEach(ob=>{const g=h('div',{class:'og'},h('em',{style:'color:'+ob.c},'Orbit '+ob.n));
+   for(let j=0;j<3;j++){const i=(ob.n-1)*3+j,v=+(x.p.v||[])[i]||0;const w=+(x.p.s||[])[i]||0;g.append(h('div',{},h('small',{},dt(i)),i+1<=d||v?String(v):'–',w?h('b',{},w+' hrs'):''))}orbs.append(g)});
+  app.append(h('div',{class:'row'+(q?' me':'')},
+   h('button',{class:'top',onclick:()=>{open.has(x.p.n)?open.delete(x.p.n):open.add(x.p.n);render()}},
+    h('div',{class:'rk'+(x.r<=3?' r'+x.r:'')},String(x.r)),
+    h('div',{class:'nm'},h('b',{},x.p.n),h('div',{class:'bar'},h('i',{style:'width:'+Math.min(100,x.t/(tab?max:41)*100)+'%'}))),
+    h('div',{class:'pt'},String(x.t),h('small',{},'stars'+(x.v?' · '+x.v+' hrs':'')))),orbs))});
+ app.append(h('p',{class:'note'},'Ties on stars are broken by hours: fewer hours ranks higher.'))}
+$('q').addEventListener('input',render);
+// ---- owner editing ----
+function editor(){
+ const ed=$('editor');ed.textContent='';
+ const head=()=>{const hr=h('tr',{},h('th',{style:'--tc:transparent'},'Name'));
+  for(let i=0;i<DAYS;i++)hr.append(h('th',{style:'--tc:'+ORB[i/3|0].c},'D'+(i+1),h('br'),(17+i)+'/12'));return hr};
+ const tb=h('table'),tv=h('table');tb.append(head());tv.append(head());
+ work.players.forEach((p,pi)=>{
+  p.v=p.v||[];
+  const tr=h('tr',{},h('td',{},h('input',{class:'n',value:p.n,oninput:e=>p.n=e.target.value})));
+  const tr2=h('tr',{},h('td',{style:'padding-right:8px;white-space:nowrap'},p.n));
+  for(let i=0;i<DAYS;i++){
+   tr.append(h('td',{},h('input',{type:'number',step:'any',value:p.v[i]||'',oninput:e=>{p.v[i]=e.target.value===''?0:+e.target.value}})));
+   tr2.append(h('td',{},h('input',{type:'number',step:'any',value:p.s[i]||'',oninput:e=>{p.s[i]=e.target.value===''?0:+e.target.value}})))}
+  tr.append(h('td',{},h('button',{class:'b',title:'Remove',onclick:()=>{work.players.splice(pi,1);editor()}},'✕')));tb.append(tr);tv.append(tr2)});
+ const msg=h('div',{id:'msg'},'Click the button, then upload the downloaded index.html to your hosting to update the live site.');
+ const names=h('textarea',{placeholder:'Add many at once: one name per line'});
+ const save=h('button',{class:'b p',onclick:()=>publish(msg,save)},'Download updated site');
+ ed.append(h('div',{class:'bar2'},names,h('button',{class:'b',onclick:()=>{names.value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(n=>work.players.push({n,s:[],v:[]}));editor()}},'+ Add names'),
+   h('button',{class:'b',onclick:()=>{work.players.push({n:'New participant',s:[],v:[]});editor()}},'+ Add one')),
+  h('div',{class:'kick',style:'margin-top:12px'},'★ Stars'),h('div',{class:'scroll'},tb),
+  h('div',{class:'kick'},'Hours (tie-breaker)'),h('p',{class:'note'},'Used only when stars are equal. Fewer hours rank first (blank or 0 = not recorded, ranks last).'),
+  h('div',{class:'scroll'},tv),
+  h('div',{class:'bar2'},save,h('button',{class:'b',onclick:()=>{ed.hidden=true}},'Cancel')),msg)}
+function publish(msg,btn){
+ work.players.forEach(p=>{p.n=(p.n||'').trim()||'Unnamed';p.s=Array.from({length:DAYS},(_,i)=>+p.s[i]||0);p.v=Array.from({length:DAYS},(_,i)=>+(p.v||[])[i]||0)});
+ const c=document.documentElement.cloneNode(true);
+ c.querySelector('#data').textContent=JSON.stringify({players:work.players}).replace(/</g,'\\u003c');
+ ['app','editor','segs','st'].forEach(i=>c.querySelector('#'+i).textContent='');
+ c.querySelector('#editor').hidden=true;c.querySelector('#editBtn').hidden=true;c.querySelector('#q').removeAttribute('value');c.querySelector('#q').value='';
+ const html='<!doctype html>\n'+c.outerHTML;
+ const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+ const l=h('a',{href:u,download:'index.html'});document.body.append(l);l.click();l.remove();
+ msg.textContent='Downloaded index.html. Upload it to your hosting to replace the old file.'}
+$('editBtn').addEventListener('click',()=>{work=JSON.parse(JSON.stringify(data));$('editor').hidden=false;editor()});
+status();render();
+function adm(){$('editBtn').hidden=location.hash!=='#admin'}
+addEventListener('hashchange',adm);adm();
+</script>
+
+
+
+
+
+
+</body></html>
